@@ -1,51 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ratelimted.me</title>
-  <meta name="description" content="i am a ratelimted .me develop">
-  <meta property="og:title" content="ratelimted.mee">
-  <meta property="og:description" content="i am a reatlimted me developr">
-  <meta property="og:url" content="https://ratelimted.me">
-  <meta property="og:image" name="Image" content="https://owo.whats-th.is/d2825c.jpg"/>
+  <meta name="description" content="I am a ratelimted.me developer" />
+  <meta property="og:title" content="ratelimted.me" />
+  <meta property="og:description" content="Portfolio and little experiments" />
+  <meta property="og:url" content="https://ratelimted.me" />
+  <meta property="og:image" content="https://owo.whats-th.is/d2825c.jpg" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
-    html, body {
-      height: 100%;
-      width: 100%;
-      margin: 0;
-      padding: 0;
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --card: rgba(255,255,255,0.04);
+      --muted: #9aa4b2;
+      --accent: #7c5cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
     }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      padding:32px;
     }
-    div {
-      text-align: center;
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      padding:28px;
+      align-items:center;
+      border:1px solid var(--glass);
     }
-    h1 {
-      font-family: monospace;
-      font-size: 3em;
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr; padding:20px}
     }
-    img {
-      max-width: 100%;
+    .content{
+      padding:12px 8px;
     }
-    img.dean {
-      width: 600px;
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:8px;
     }
-    img.titsmajku {
-      margin-top: 100px;
+    .logo{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      overflow:hidden;
+      flex:0 0 64px;
+      background:linear-gradient(135deg,var(--accent),#3bd7ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 18px rgba(124,92,255,0.15), inset 0 -6px 18px rgba(255,255,255,0.02);
     }
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{
+      margin:0;
+      font-size:clamp(1.6rem,2.8vw,2.6rem);
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    p.lead{
+      margin:10px 0 16px 0;
+      color:var(--muted);
+      line-height:1.45;
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#4ba3ff);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 8px 18px rgba(124,92,255,0.14);
+      border: none;
+      cursor:pointer;
+    }
+    .ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+    }
+
+    /* right column (visual) */
+    .visual{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:12px;
+    }
+    .card{
+      width:100%;
+      max-width:360px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:16px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 10px 30px rgba(2,6,23,0.5);
+    }
+    .card img.main{
+      width:100%;
+      height:auto;
+      border-radius:10px;
+      display:block;
+      object-fit:cover;
+      margin-bottom:12px;
+    }
+    .meta{
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:0.85rem;
+      text-align:center;
+      grid-column:1 / -1;
+    }
+
+    /* small tweaks */
+    a{color:inherit}
   </style>
 </head>
 <body>
-  <div>
-    <img class="dean" src="https://owo.whats-th.is/1b877a.png">
-    <h1>i am a ratelimted .me develop</h1>
-    <img class="titsmajku" src="7_2017-10-03.png">
-    <h4>Poered by owo</h4>
+  <div class="wrap" role="main" aria-label="ratelimted.me">
+    <div class="content">
+      <div class="brand" aria-hidden="true">
+        <div class="logo">
+          <img src="https://owo.whats-th.is/1b877a.png" alt="logo" loading="lazy">
+        </div>
+        <div>
+          <div style="font-size:0.9rem;color:var(--muted);font-weight:600">ratelimted.me</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">small experiments & portfolio</div>
+        </div>
+      </div>
+
+      <h1>I am a ratelimted.me developer</h1>
+      <p class="lead">Design-focused developer building tiny experiments and fun projects. This page is responsive, accessible and built for quick iteration.</p>
+
+      <div class="actions" role="group" aria-label="primary actions">
+        <a class="btn" href="#" title="View projects">View projects</a>
+        <a class="ghost" href="#" title="Contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="false">
+      <div class="card" role="region" aria-label="visual card">
+        <img class="main" src="https://owo.whats-th.is/1b877a.png" alt="visual" loading="lazy">
+        <div class="meta">An experiment powered by owo — updated design</div>
+      </div>
+    </div>
+
+    <footer>Powered by owo • <span style="opacity:.8">Built on macOS</span></footer>
   </div>
 </body>
 </html>
